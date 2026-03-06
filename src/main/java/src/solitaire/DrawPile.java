@@ -2,8 +2,7 @@ package src.solitaire;
 
 import src.DeckOfCards.CartaInglesa;
 import src.DeckOfCards.Mazo;
-
-import java.util.ArrayList;
+import src.Main.Pila;
 
 /**
  * Modela un mazo de cartas de solitario.
@@ -11,7 +10,7 @@ import java.util.ArrayList;
  * @version 2025
  */
 public class DrawPile {
-    private ArrayList<CartaInglesa> cartas;
+    private Pila<CartaInglesa> cartas;
     private int cuantasCartasSeEntregan = 3;
 
     public DrawPile() {
@@ -45,10 +44,10 @@ public class DrawPile {
      * @param cantidad de cartas que se quieren a retirar
      * @return cartas retiradas
      */
-    public ArrayList<CartaInglesa> getCartas(int cantidad) {
-        ArrayList<CartaInglesa> retiradas = new ArrayList<>();
+    public Pila<CartaInglesa> getCartas(int cantidad) {
+        Pila<CartaInglesa> retiradas = new Pila<>();
         for (int i = 0; i < cantidad; i++) {
-            retiradas.add(cartas.remove(0));
+            retiradas.push(cartas.pop());
         }
         return retiradas;
     }
@@ -59,14 +58,15 @@ public class DrawPile {
      * que se configuró inicialmente.
      * @return Cartas retiradas.
      */
-    public ArrayList<CartaInglesa> retirarCartas() {
-        ArrayList<CartaInglesa> retiradas = new ArrayList<>();
-        int maximoARetirar = cartas.size() < cuantasCartasSeEntregan ? cartas.size() : cuantasCartasSeEntregan;
+    public Pila<CartaInglesa> retirarCartas() {
+        Pila<CartaInglesa> retiradas = new Pila<>();
+        int maximoARetirar = cuantasCartasSeEntregan;
 
-        for (int i = 0; i < maximoARetirar; i++) {
-            CartaInglesa retirada = cartas.remove(0);
+        while (!cartas.isEmpty() && maximoARetirar !=0) {
+            CartaInglesa retirada = cartas.pop();
             retirada.makeFaceUp();
-            retiradas.add(retirada);
+            retiradas.push(retirada);
+            maximoARetirar--;
         }
         return retiradas;
     }
@@ -76,13 +76,13 @@ public class DrawPile {
      * @return true si hay cartas, false si no.
      */
     public boolean hayCartas() {
-        return cartas.size() > 0;
+        return !cartas.isEmpty();
     }
 
     public CartaInglesa verCarta() {
         CartaInglesa regresar = null;
         if (!cartas.isEmpty()) {
-            regresar = cartas.getLast();
+            regresar = cartas.peek();
         }
         return regresar;
     }
@@ -91,18 +91,10 @@ public class DrawPile {
      * para que no se vean las caras.
      * @param cartasAgregar cartas que se agregan
      */
-    public void recargar(ArrayList<CartaInglesa> cartasAgregar) {
-        cartas = cartasAgregar;
-        for (CartaInglesa aCarta : cartas) {
-            aCarta.makeFaceDown();
+    public void recargar(Pila<CartaInglesa> cartasAgregar) {
+        while (!cartasAgregar.isEmpty()) {
+            cartasAgregar.peek().makeFaceDown();
+            cartas.push(cartasAgregar.pop());
         }
-    }
-
-    @Override
-    public String toString() {
-        if (cartas.isEmpty()) {
-            return "-E-";
-        }
-        return "@";
     }
 }

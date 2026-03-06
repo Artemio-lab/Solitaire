@@ -1,11 +1,7 @@
-package src;
+package src.Main;
 
-import javafx.application.Application;
-import javafx.scene.Scene;
-import javafx.stage.Stage;
 import src.solitaire.SolitaireGame;
 
-import java.awt.*;
 import java.util.Scanner;
 
 public class SolitaireTextUI {

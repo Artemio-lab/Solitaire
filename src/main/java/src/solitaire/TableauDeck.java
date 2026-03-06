@@ -1,8 +1,8 @@
 package src.solitaire;
 
 import src.DeckOfCards.CartaInglesa;
+import src.Main.Pila;
 
-import java.util.ArrayList;
 import java.util.Iterator;
 
 /**
@@ -13,17 +13,17 @@ import java.util.Iterator;
  * @version 2025
  */
 public class TableauDeck {
-    ArrayList<CartaInglesa> cartas = new ArrayList<>();
+    Pila<CartaInglesa> cartas = new Pila<>();
 
     /**
      * Carga las cartas iniciales y voltea la última.
      *
      * @param cartas iniciales
      */
-    public void inicializar(ArrayList<CartaInglesa> cartas) {
+    public void inicializar(Pila<CartaInglesa> cartas) {
         this.cartas = cartas;
         // voltear la última carta recibida
-        CartaInglesa ultima = cartas.getLast();
+        CartaInglesa ultima = cartas.peek();
         ultima.makeFaceUp();
     }
 
@@ -31,17 +31,15 @@ public class TableauDeck {
      * Remove cards starting from the one with a specified value.
      *
      * @param value of starting card to remove
-     * @return removed cards or empty ArrayList if it is not possible to remove.
+     * @return removed cards or empty Pila if it is not possible to remove.
      */
-    public ArrayList<CartaInglesa> removeStartingAt(int value) {
-        ArrayList<CartaInglesa> removed = new ArrayList<>();
-        Iterator<CartaInglesa> iterator = cartas.iterator();
-        while (iterator.hasNext()) {
-            CartaInglesa next = iterator.next();
+    public Pila<CartaInglesa> removeStartingAt(int value) {
+        Pila<CartaInglesa> removed = new Pila<>();
+        while (!cartas.isEmpty()) {
+            CartaInglesa next = cartas.peek();
             if (next.isFaceup()) {
                 if (next.getValor() <= value) {
-                    removed.add(next);
-                    iterator.remove();
+                    removed.push(cartas.pop());
                 }
             }
         }
@@ -50,10 +48,10 @@ public class TableauDeck {
 
     public CartaInglesa viewCardStartingAt(int value) {
         CartaInglesa cartaConElValorDeseado = null;
-        for (CartaInglesa next : cartas) {
-            if (next.isFaceup()) {
-                if (next.getValor() <= value) {
-                    cartaConElValorDeseado = next;
+        while (!cartas.isEmpty()) {
+            if (cartas.peek().isFaceup()) {
+                if (cartas.peek().getValor() <= value) {
+                    cartaConElValorDeseado = cartas.pop();
                     break;
                 }
             }
@@ -74,7 +72,7 @@ public class TableauDeck {
 
         if (sePuedeAgregarCarta(carta)) {
             carta.makeFaceUp();
-            cartas.add(carta);
+            cartas.push(carta);
             agregado = true;
         }
         return agregado;
@@ -88,7 +86,7 @@ public class TableauDeck {
     CartaInglesa verUltimaCarta() {
         CartaInglesa ultimaCarta = null;
         if (!cartas.isEmpty()) {
-            ultimaCarta = cartas.getLast();
+            ultimaCarta = cartas.peek();
         }
         return ultimaCarta;
     }
@@ -101,28 +99,15 @@ public class TableauDeck {
     CartaInglesa removerUltimaCarta() {
         CartaInglesa ultimaCarta = null;
         if (!cartas.isEmpty()) {
-            ultimaCarta = cartas.getLast();
-            cartas.remove(ultimaCarta);
+            ultimaCarta = cartas.pop();
             if (!cartas.isEmpty()) {
                 // voltea la siguiente carta del tableau
-                cartas.getLast().makeFaceUp();
+                cartas.peek().makeFaceUp();
             }
         }
         return ultimaCarta;
     }
 
-    @Override
-    public String toString() {
-        StringBuilder builder = new StringBuilder();
-        if (cartas.isEmpty()) {
-            builder.append("---");
-        } else {
-            for (CartaInglesa carta : cartas) {
-                builder.append(carta.toString());
-            }
-        }
-        return builder.toString();
-    }
 
     /**
      * Agrega un bloque de cartas al Tableau si la primera carta de las cartas recibidas
@@ -131,15 +116,16 @@ public class TableauDeck {
      * @param cartasRecibidas
      * @return true si se pudo agregar el bloque, false si no
      */
-    public boolean agregarBloqueDeCartas(ArrayList<CartaInglesa> cartasRecibidas) {
+    public boolean agregarBloqueDeCartas(Pila<CartaInglesa> cartasRecibidas) {
         boolean resultado = false;
 
         if (!cartasRecibidas.isEmpty()) {
-            CartaInglesa primera = cartasRecibidas.getFirst();
             // si la primera carta del bloque recibido se puede agregar al tableau actual
-            if (sePuedeAgregarCarta(primera)) {
+            if (sePuedeAgregarCarta(cartasRecibidas.peek())) {
                 // se agrega todo el bloque
-                cartas.addAll(cartasRecibidas);
+                while (!cartasRecibidas.isEmpty()){
+                    cartas.push(cartasRecibidas.pop());
+                }
                 resultado = true;
             }
         }
@@ -164,7 +150,7 @@ public class TableauDeck {
     public boolean sePuedeAgregarCarta(CartaInglesa cartaInicialDePrueba) {
         boolean resultado = false;
         if (!cartas.isEmpty()) {
-            CartaInglesa ultima = cartas.getLast();
+            CartaInglesa ultima = cartas.peek();
             if (!ultima.getColor().equals(cartaInicialDePrueba.getColor())) {
                 if (ultima.getValor() == cartaInicialDePrueba.getValor() + 1) {
                     resultado = true;
@@ -186,12 +172,12 @@ public class TableauDeck {
     public CartaInglesa getUltimaCarta() {
         CartaInglesa ultimaCarta = null;
         if (!cartas.isEmpty()) {
-            ultimaCarta = cartas.getLast();
+            ultimaCarta = cartas.peek();
         }
         return ultimaCarta;
     }
 
-    public ArrayList<CartaInglesa> getCards() {
+    public Pila<CartaInglesa> getCards() {
         return cartas;
     }
 }

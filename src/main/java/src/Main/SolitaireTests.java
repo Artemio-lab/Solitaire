@@ -1,4 +1,4 @@
-package src;
+package src.Main;
 
 import javafx.application.Application;
 import javafx.scene.Scene;

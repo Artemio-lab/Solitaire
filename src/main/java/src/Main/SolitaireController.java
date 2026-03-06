@@ -1,4 +1,4 @@
-package src;
+package src.Main;
 
 import javafx.stage.Stage;
 import src.DeckOfCards.Carta;
@@ -40,12 +40,14 @@ public class SolitaireController {
     //Si se hace clic en una carta del tablero para destino, manda a llamar el metodo procesarMovimiento
     public void clickTableau(int indiceTableauGUI, Carta carta) {
         //si no hay carta seleccionada, selecciona una
-        if (cartaSeleccionada == null) {
+        if (cartaSeleccionada == null &&  carta!=null) {
             cartaSeleccionada = carta;
             tipoOrigen = OrigenTipo.TABLEAU;
             indiceOrigenSeleccionado = indiceTableauGUI;
 
             view.resaltarCarta(carta);
+
+
             return;
         }
         procesarMovimiento(indiceTableauGUI);

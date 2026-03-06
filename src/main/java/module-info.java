@@ -5,8 +5,8 @@ module com.example.solitario {
     requires java.smartcardio;
 
 
-    opens src to javafx.fxml;
-    exports src;
+    opens src.Main to javafx.fxml;
     exports src.GUI;
     opens src.GUI to javafx.fxml;
+    exports src.Main;
 }

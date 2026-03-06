@@ -1,8 +1,8 @@
 package src.solitaire;
 
 import src.DeckOfCards.CartaInglesa;
+import src.Main.Pila;
 
-import java.util.ArrayList;
 /**
  * Modela el montículo donde se colocan las cartas
  * que se extraen de Draw pile.
@@ -11,22 +11,24 @@ import java.util.ArrayList;
  * @version (2025-2)
  */
 public class WastePile {
-    private ArrayList<CartaInglesa> cartas;
+    private Pila<CartaInglesa> cartas;
 
     public WastePile() {
-        cartas = new ArrayList<>();
+        cartas = new Pila<>();
     }
 
-    public void addCartas(ArrayList<CartaInglesa> nuevas) {
-        cartas.addAll(nuevas);
-    }
-
-    public ArrayList<CartaInglesa> emptyPile() {
-        ArrayList<CartaInglesa> pile = new ArrayList<>();
-        if (!cartas.isEmpty()) {
-            pile.addAll(cartas);
-            cartas = new ArrayList<>();
+    public void addCartas(Pila<CartaInglesa> nuevas) {
+        while (!nuevas.isEmpty()){
+            cartas.push(nuevas.pop());
         }
+    }
+
+    public Pila<CartaInglesa> emptyPile() {
+        Pila<CartaInglesa> pile = new Pila<>();
+        if (!cartas.isEmpty()) {
+            pile.push(cartas.pop());
+        }
+        cartas = new Pila<>();
         return pile;
     }
 
@@ -37,29 +39,16 @@ public class WastePile {
     public CartaInglesa verCarta() {
         CartaInglesa regresar = null;
         if (!cartas.isEmpty()) {
-            regresar = cartas.getLast();
+            regresar = cartas.peek();
         }
         return regresar;
     }
     public CartaInglesa getCarta() {
         CartaInglesa regresar = null;
         if (!cartas.isEmpty()) {
-            regresar = cartas.removeLast();
+            regresar = cartas.pop();
         }
         return regresar;
-    }
-
-    @Override
-    public String toString() {
-        StringBuilder stb = new StringBuilder();
-        if (cartas.isEmpty()) {
-            stb.append("---");
-        } else {
-            CartaInglesa regresar = cartas.getLast();
-            regresar.makeFaceUp();
-            stb.append(regresar.toString());
-        }
-        return stb.toString();
     }
 
     public boolean hayCartas() {

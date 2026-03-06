@@ -7,7 +7,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import src.DeckOfCards.Carta;
-import src.SolitaireController;
+import src.Main.SolitaireController;
 import src.solitaire.FoundationDeck;
 import src.solitaire.SolitaireGame;
 

@@ -3,7 +3,7 @@ package src.GUI;
 import javafx.geometry.Pos;
 import javafx.scene.layout.HBox;
 import src.DeckOfCards.Carta;
-import src.SolitaireController;
+import src.Main.SolitaireController;
 import src.solitaire.TableauDeck;
 
 import java.util.ArrayList;
