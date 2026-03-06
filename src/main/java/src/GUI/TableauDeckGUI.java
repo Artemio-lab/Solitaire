@@ -34,19 +34,14 @@ public class TableauDeckGUI extends VBox {
 
     public void actualizarTablero(TableauDeck tableau) {
         limpiar();
-        Pila<CartaInglesa> temporal = new Pila<>();
-        if (!tableau.getCards().isEmpty()) {
-            while (!tableau.getCards().isEmpty()) {
-                temporal.push(tableau.getCards().pop());
-            }
-            while (!temporal.isEmpty()){
-                CartaInglesa carta = temporal.peek();
+        if (!tableau.isEmpty()) {
+            for (int fila = 0; fila < tableau.getCards().size(); fila++) {
+                Carta carta = tableau.getCards().get(fila);
                 CartaGUI cartaGUI = new CartaGUI(carta);
                 cartaGUI.setOnMouseClicked(e ->
                         controller.clickTableau(columnIndex, carta)
                 );
                 getChildren().add(cartaGUI);
-                tableau.getCards().push(temporal.pop());
             }
         } else {
 
@@ -56,7 +51,6 @@ public class TableauDeckGUI extends VBox {
             );
             getChildren().add(vacia);
         }
-
     }
 
     public void resaltarCarta(Carta carta) {

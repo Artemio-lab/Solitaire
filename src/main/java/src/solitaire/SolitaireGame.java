@@ -84,7 +84,7 @@ public class SolitaireGame {
             // ver que carta es la del inicio del bloque
             CartaInglesa cartaInicialDePrueba = fuente.viewCardStartingAt(valorQueDebeTenerLaCartaInicialDeLaFuente);
             if (cartaInicialDePrueba != null && destino.sePuedeAgregarCarta(cartaInicialDePrueba)) {
-                Pila<CartaInglesa> cartas = fuente.removeStartingAt(valorQueDebeTenerLaCartaInicialDeLaFuente);
+                ArrayList<CartaInglesa> cartas = fuente.removeStartingAt(valorQueDebeTenerLaCartaInicialDeLaFuente);
                 if (destino.agregarBloqueDeCartas(cartas)) {
                     if (!fuente.isEmpty()) {
                         // Voltear la carta que se destapa en el Tableau
@@ -211,7 +211,7 @@ public class SolitaireGame {
     private void createTableaux() {
         for (int i = 0; i < 7; i++) {
             TableauDeck tableauDeck = new TableauDeck();
-            tableauDeck.inicializar(drawPile.getCartas(i + 1));
+            tableauDeck.inicializar(drawPile.getCartasArrayList(i + 1));
             tableau.add(tableauDeck);
         }
     }

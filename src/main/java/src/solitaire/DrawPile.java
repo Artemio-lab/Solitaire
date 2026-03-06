@@ -4,6 +4,8 @@ import src.DeckOfCards.CartaInglesa;
 import src.DeckOfCards.Mazo;
 import src.Main.Pila;
 
+import java.util.ArrayList;
+
 /**
  * Modela un mazo de cartas de solitario.
  * @author Cecilia Curlango
@@ -11,12 +13,12 @@ import src.Main.Pila;
  */
 public class DrawPile {
     private Pila<CartaInglesa> cartas;
-    private int cuantasCartasSeEntregan = 3;
+    private int cuantasCartasSeEntregan = 1;
 
     public DrawPile() {
         Mazo mazo = new Mazo();
         cartas = mazo.getCartas();
-        setCuantasCartasSeEntregan(3);
+        setCuantasCartasSeEntregan(1);
     }
 
     /**
@@ -48,6 +50,14 @@ public class DrawPile {
         Pila<CartaInglesa> retiradas = new Pila<>();
         for (int i = 0; i < cantidad; i++) {
             retiradas.push(cartas.pop());
+        }
+        return retiradas;
+    }
+
+    public ArrayList<CartaInglesa> getCartasArrayList(int cantidad) {
+        ArrayList<CartaInglesa> retiradas = new ArrayList<>();
+        for (int i = 0; i < cantidad; i++) {
+            retiradas.add(cartas.pop());
         }
         return retiradas;
     }

@@ -26,9 +26,14 @@ public class WastePile {
     public Pila<CartaInglesa> emptyPile() {
         Pila<CartaInglesa> pile = new Pila<>();
         if (!cartas.isEmpty()) {
-            pile.push(cartas.pop());
+            Pila<CartaInglesa> temp =new Pila<>();
+            while (!cartas.isEmpty()){
+                temp.push(cartas.pop());
+            }
+            while (!temp.isEmpty()){
+                pile.push(temp.pop());
+            }
         }
-        cartas = new Pila<>();
         return pile;
     }
 
