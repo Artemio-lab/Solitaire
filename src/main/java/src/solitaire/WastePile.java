@@ -59,4 +59,8 @@ public class WastePile {
     public boolean hayCartas() {
         return !cartas.isEmpty();
     }
+
+    public void addCarta(CartaInglesa carta){
+        cartas.push(carta);
+    }
 }

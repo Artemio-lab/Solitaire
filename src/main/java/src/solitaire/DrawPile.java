@@ -54,6 +54,10 @@ public class DrawPile {
         return retiradas;
     }
 
+    public void agregarCarta(CartaInglesa carta){
+        cartas.push(carta);
+    }
+
     public ArrayList<CartaInglesa> getCartasArrayList(int cantidad) {
         ArrayList<CartaInglesa> retiradas = new ArrayList<>();
         for (int i = 0; i < cantidad; i++) {
@@ -106,5 +110,9 @@ public class DrawPile {
             cartasAgregar.peek().makeFaceDown();
             cartas.push(cartasAgregar.pop());
         }
+    }
+
+    public CartaInglesa  getCarta(){
+        return cartas.pop();
     }
 }

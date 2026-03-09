@@ -48,6 +48,7 @@ public class TableauDeck {
         return removed;
     }
 
+
     public CartaInglesa viewCardStartingAt(int value) {
         CartaInglesa cartaConElValorDeseado = null;
         for (CartaInglesa next : cartas) {
@@ -194,4 +195,30 @@ public class TableauDeck {
     public ArrayList<CartaInglesa> getCards() {
         return cartas;
     }
+
+    public void agregarCartaDirecto(CartaInglesa carta, boolean faceUp) {
+        if (carta != null) {
+            if (faceUp) carta.makeFaceUp();
+            else carta.makeFaceDown();
+            cartas.add(carta);
+        }
+    }
+
+    public void agregarBloqueDirecto(ArrayList<CartaInglesa> bloque) {
+        if (bloque != null && !bloque.isEmpty()) {
+            cartas.addAll(bloque);
+        }
+    }
+
+    public CartaInglesa removerUltimaCartaSinVoltear() {
+        CartaInglesa ultimaCarta = null;
+
+        if (!cartas.isEmpty()) {
+            ultimaCarta = cartas.getLast();
+            cartas.removeLast();
+        }
+
+        return ultimaCarta;
+    }
+
 }
