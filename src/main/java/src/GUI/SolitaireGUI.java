@@ -4,6 +4,8 @@ import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
@@ -23,6 +25,7 @@ public class SolitaireGUI extends VBox {
     private FoundationView foundationView;
     private WasteView wasteView;
     private DrawView drawView;
+    private Button undo;
 
     private CartaGUI cartaResaltada;
 
@@ -35,6 +38,19 @@ public class SolitaireGUI extends VBox {
         setStyle("-fx-background-color: darkgreen;");
         setAlignment(Pos.TOP_CENTER);
         setSpacing(15);
+
+        Image image = new Image("/unduIcon.jpg");
+        ImageView imageView = new ImageView(image);
+
+        imageView.setFitWidth(30);
+        imageView.setFitHeight(30);
+
+
+        undo = new Button("Undo");
+        undo.setOnAction(e -> {
+            controller.undoButton();
+        });
+        undo.setGraphic(imageView);
 
         centerTableau = new CenterTableau(sg.getTableau(), controller);
 
@@ -61,26 +77,16 @@ public class SolitaireGUI extends VBox {
     }
 
     public void actualizarTop() {
-
         topTableau.getChildren().clear();
-
         foundationView.actualizar(sg.getFoundation());
         wasteView.actualizar(sg);
         drawView.actualizar(sg);
-
         topTableau.getChildren().addAll(
                 foundationView,
                 wasteView,
-                drawView
+                drawView,
+                undo
         );
-
-        Button undo = new Button("Undo");
-        undo.setOnAction(e -> {
-            sg.undo();
-            actualizarGrafico();
-        });
-
-        topTableau.getChildren().add(undo);
     }
 
     public void actualizarGrafico() {
@@ -89,39 +95,12 @@ public class SolitaireGUI extends VBox {
     }
 
     public void resaltarCarta(Carta carta) {
-
-        limpiarResaltado();
-
-        for (Node node : topTableau.getChildren()) {
-
-            if (node instanceof CartaGUI cartaGUI) {
-
-                if (cartaGUI.getCarta() == carta) {
-
-                    cartaResaltada = cartaGUI;
-
-                    cartaGUI.setScaleX(1.15);
-                    cartaGUI.setScaleY(1.15);
-
-                    cartaGUI.toFront();
-                    break;
-                }
-            }
-        }
-
+        wasteView.resaltarCarta(carta);
         centerTableau.resaltarCarta(carta);
     }
 
     public void limpiarResaltado() {
-
-        if (cartaResaltada != null) {
-
-            cartaResaltada.setScaleX(1);
-            cartaResaltada.setScaleY(1);
-
-            cartaResaltada = null;
-        }
-
+        wasteView.limpiarResaltado();
         centerTableau.limpiarResaltado();
     }
 

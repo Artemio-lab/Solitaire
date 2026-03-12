@@ -86,6 +86,11 @@ public class SolitaireController {
         }
         limpiarSeleccion();
     }
+    //Metodo que ejectuta el boton undo
+    public void undoButton(){
+        game.undo();
+        view.actualizarGrafico();
+    }
 
     //verifica si el movimiento es posible
     private void procesarMovimiento(int indiceDestinoGUI) {

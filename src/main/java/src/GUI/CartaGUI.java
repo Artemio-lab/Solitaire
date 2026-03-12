@@ -63,13 +63,13 @@ public class CartaGUI extends StackPane {
     private String obtenerUrl() {
 
         if (carta == null) {
-            return "/cards/null.png";
+            return "/cards/vacio.png";
         }
 
         if (carta.isFaceup()) {
-            return "/cards/" + carta.getPalo() + "_card_" + carta.getValor() + ".png";
+            return "/cards/" +carta.getValor()+"_"+carta.getPalo()+".png";
         } else {
-            return "/cards/back_4.png";
+            return "/cards/reverso.png";
         }
     }
 

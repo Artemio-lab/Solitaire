@@ -24,7 +24,6 @@ public class DrawView extends HBox {
             drawGUI.setOnMouseClicked(e ->
                     controller.reloadDrawPile()
             );
-
         }
 
         getChildren().add(drawGUI);
